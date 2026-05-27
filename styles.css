@@ -78,16 +78,161 @@ button {
 }
 
 .topbar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  min-height: 76px;
   margin-bottom: 14px;
 }
 
+.brand-lockup {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
 .top-actions {
+  position: relative;
+  z-index: 3;
   display: flex;
+  flex: 0 0 auto;
   gap: 8px;
+}
+
+.arcade-snake {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 168px;
+  width: clamp(106px, 30vw, 168px);
+  height: 58px;
+  margin-left: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(55, 248, 255, 0.62));
+  animation: snake-hover 2.8s ease-in-out infinite;
+}
+
+.arcade-snake::before,
+.arcade-snake::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.arcade-snake::before {
+  left: 8%;
+  right: 6%;
+  top: 48%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  opacity: 0.42;
+  transform: skewX(-18deg);
+  animation: snake-scan 1.9s linear infinite;
+}
+
+.arcade-snake::after {
+  right: 1px;
+  top: 37px;
+  width: 18px;
+  height: 8px;
+  border-top: 3px solid #ff2bd6;
+  border-right: 3px solid #ff2bd6;
+  transform: rotate(16deg);
+  filter: drop-shadow(0 0 7px rgba(255, 43, 214, 0.82));
+  animation: snake-tongue 520ms steps(2, end) infinite;
+}
+
+.snake-orb {
+  position: absolute;
+  width: 18px;
+  aspect-ratio: 1;
+  border: 2px solid rgba(255, 255, 255, 0.62);
+  border-radius: 6px;
+  background: var(--orb);
+  box-shadow:
+    0 0 12px var(--orb),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.22),
+    inset 0 4px 0 rgba(255, 255, 255, 0.24);
+  animation: snake-step 1.05s steps(2, end) infinite;
+  animation-delay: var(--step-delay);
+}
+
+.snake-orb:nth-child(1) {
+  --orb: #ff2bd6;
+  --step-delay: 0ms;
+  left: 3%;
+  top: 31px;
+}
+
+.snake-orb:nth-child(2) {
+  --orb: #ff6a4a;
+  --step-delay: 70ms;
+  left: 17%;
+  top: 31px;
+}
+
+.snake-orb:nth-child(3) {
+  --orb: #ffd166;
+  --step-delay: 140ms;
+  left: 31%;
+  top: 31px;
+}
+
+.snake-orb:nth-child(4) {
+  --orb: #41e48d;
+  --step-delay: 210ms;
+  left: 45%;
+  top: 18px;
+}
+
+.snake-orb:nth-child(5) {
+  --orb: #37f8ff;
+  --step-delay: 280ms;
+  left: 59%;
+  top: 18px;
+}
+
+.snake-orb:nth-child(6) {
+  --orb: #4dabf7;
+  --step-delay: 350ms;
+  left: 73%;
+  top: 30px;
+}
+
+.snake-orb.head {
+  --orb: #c084fc;
+  --step-delay: 420ms;
+  left: 86%;
+  top: 30px;
+  width: 24px;
+  border-color: rgba(255, 255, 255, 0.78);
+  border-radius: 8px 10px 10px 8px;
+}
+
+.snake-orb.head::before,
+.snake-orb.head::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  width: 4px;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: #07131b;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.92);
+}
+
+.snake-orb.head::before {
+  right: 5px;
+}
+
+.snake-orb.head::after {
+  right: 5px;
+  top: 14px;
+}
+
+.snake-orb.tail {
+  border-radius: 12px 4px 4px 12px;
 }
 
 .eyebrow {
@@ -474,6 +619,53 @@ h1::after {
   }
   100% {
     filter: saturate(1.35) brightness(1.08);
+  }
+}
+
+@keyframes snake-hover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes snake-step {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.06);
+  }
+}
+
+@keyframes snake-scan {
+  0% {
+    transform: translateX(-32%) skewX(-18deg);
+    opacity: 0;
+  }
+  42%,
+  62% {
+    opacity: 0.48;
+  }
+  100% {
+    transform: translateX(32%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes snake-tongue {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateX(-4px) rotate(16deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(0) rotate(16deg);
   }
 }
 
@@ -876,6 +1068,35 @@ canvas {
   }
 }
 
+@media (max-width: 430px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    min-height: 96px;
+  }
+
+  .brand-lockup {
+    flex: 1 1 calc(100% - 116px);
+  }
+
+  .arcade-snake {
+    order: 3;
+    flex-basis: 150px;
+    width: 150px;
+    height: 42px;
+    margin: -10px 0 0 4px;
+  }
+
+  .snake-orb,
+  .snake-orb.head {
+    width: 16px;
+  }
+
+  .snake-orb.head {
+    width: 21px;
+  }
+}
+
 @media (max-width: 380px) {
   .app {
     padding: 12px;
@@ -906,5 +1127,14 @@ canvas {
     max-width: 100%;
     text-align: left;
     white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade-snake,
+  .arcade-snake::before,
+  .arcade-snake::after,
+  .snake-orb {
+    animation: none;
   }
 }
