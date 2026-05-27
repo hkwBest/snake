@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#080b16" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Neon Snake" />
+    <title>&#36138;&#21507;&#34503;</title>
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="icon" href="app-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="app-icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="game-shell" aria-label="&#36138;&#21507;&#34503;&#28216;&#25103;">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Neon Arcade</p>
+            <h1 data-text="SNAKE">&#36138;&#21507;&#34503;</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="musicButton" type="button" aria-label="&#38899;&#20048;" title="&#38899;&#20048;">
+              <span aria-hidden="true">&#9835;</span>
+            </button>
+            <button class="icon-button" id="pauseButton" type="button" aria-label="&#26242;&#20572;&#28216;&#25103;" title="&#26242;&#20572;">
+              <span aria-hidden="true">II</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="mode-tabs" aria-label="&#27169;&#24335;&#36873;&#25321;">
+          <button class="mode-button is-active" type="button" data-mode="classic">&#32463;&#20856;</button>
+          <button class="mode-button" type="button" data-mode="wrap">&#31359;&#22681;</button>
+          <button class="mode-button" type="button" data-mode="timed">&#38480;&#26102;</button>
+        </div>
+
+        <div class="hud">
+          <div class="score-panel">
+            <span>Score</span>
+            <strong id="score">0</strong>
+            <small>Best <b id="bestScore">0</b></small>
+          </div>
+          <div class="hud-side">
+            <div class="meter-panel">
+              <span id="meterLabel">&#36895;&#24230;</span>
+              <strong id="meter">1</strong>
+            </div>
+            <div class="boost-panel">
+              <span>Boost</span>
+              <div class="boost-track" aria-hidden="true">
+                <i id="boostFill"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-strip">
+          <span id="modeHint">&#25758;&#22681;&#25110;&#25758;&#33258;&#24049;&#20250;&#32467;&#26463;</span>
+          <div class="status-icons" id="statusIcons" aria-label="&#29366;&#24577;"></div>
+        </div>
+
+        <div class="mission-bar">
+          <span id="missionLabel">&#26412;&#23616;&#20219;&#21153;</span>
+          <strong id="missionText">--</strong>
+        </div>
+
+        <div class="combo-bar" id="comboBar">
+          <span>Combo</span>
+          <strong id="comboText">x0</strong>
+        </div>
+
+        <div class="board-wrap">
+          <div class="arena-label top-left">01</div>
+          <div class="arena-label top-right">LIVE</div>
+          <div class="arena-label bottom-left">GRID</div>
+          <div class="arena-label bottom-right">RUN</div>
+          <canvas id="gameCanvas" width="420" height="420" aria-label="&#28216;&#25103;&#26827;&#30424;"></canvas>
+          <div class="combo-pop" id="comboPop" aria-hidden="true"></div>
+          <div class="achievement-pop" id="achievementPop" aria-hidden="true"></div>
+          <div class="overlay is-visible" id="overlay">
+            <div class="overlay-panel">
+              <p id="statusText">&#20934;&#22791;&#24320;&#22987;</p>
+              <div class="start-info" id="startInfo">
+                <div>
+                  <span>&#24403;&#21069;&#27169;&#24335;</span>
+                  <strong id="startMode">--</strong>
+                </div>
+                <div>
+                  <span>&#26412;&#23616;&#20219;&#21153;</span>
+                  <strong id="startMission">--</strong>
+                </div>
+                <div>
+                  <span>&#25805;&#20316;</span>
+                  <strong>&#40736;&#26631;/&#35302;&#25511;&#36716;&#21521;&#65292;Shift/&#25353;&#38062;&#20914;&#21050;</strong>
+                </div>
+                <div>
+                  <span>&#29305;&#27530;&#39135;&#29289;</span>
+                  <strong class="food-legend">
+                    <i style="--legend:#ffd166"></i>
+                    <i style="--legend:#4dabf7"></i>
+                    <i style="--legend:#c084fc"></i>
+                    <i style="--legend:#5eead4"></i>
+                    <i style="--legend:#f472b6"></i>
+                    <i style="--legend:#a3e635"></i>
+                  </strong>
+                </div>
+                <div>
+                  <span>&#25104;&#23601;</span>
+                  <strong id="startAchievements">0/0</strong>
+                </div>
+                <div>
+                  <span>&#30382;&#32932;</span>
+                  <strong id="startSkin">--</strong>
+                </div>
+              </div>
+              <div class="result-grid" id="resultGrid" hidden>
+                <div>
+                  <span>&#26412;&#23616;&#24471;&#20998;</span>
+                  <strong id="resultScore">0</strong>
+                </div>
+                <div>
+                  <span>&#26368;&#39640;&#20998;</span>
+                  <strong id="resultBest">0</strong>
+                </div>
+                <div>
+                  <span>&#23384;&#27963;&#26102;&#38388;</span>
+                  <strong id="resultSurvival">0s</strong>
+                </div>
+                <div>
+                  <span>&#39135;&#29289;</span>
+                  <strong id="resultFoods">0</strong>
+                </div>
+                <div>
+                  <span>&#29305;&#27530;&#39135;&#29289;</span>
+                  <strong id="resultSpecial">0</strong>
+                </div>
+                <div>
+                  <span>&#20219;&#21153;</span>
+                  <strong id="resultMission">--</strong>
+                </div>
+                <div class="result-wide">
+                  <span>&#20219;&#21153;&#22870;&#21169;</span>
+                  <strong id="resultReward">+0</strong>
+                </div>
+                <div class="result-wide">
+                  <span>&#26032;&#25104;&#23601;</span>
+                  <strong id="resultAchievements">--</strong>
+                </div>
+              </div>
+              <button id="startButton" type="button">&#24320;&#22987;&#28216;&#25103;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="&#26041;&#21521;&#25511;&#21046;">
+          <button class="control-button up" data-direction="up" type="button" aria-label="&#21521;&#19978;">&uarr;</button>
+          <button class="control-button left" data-direction="left" type="button" aria-label="&#21521;&#24038;">&larr;</button>
+          <button class="control-button right" data-direction="right" type="button" aria-label="&#21521;&#21491;">&rarr;</button>
+          <button class="control-button down" data-direction="down" type="button" aria-label="&#21521;&#19979;">&darr;</button>
+        </div>
+
+        <button class="dash-button" id="dashButton" type="button" aria-label="&#20914;&#21050;">&#20914;&#21050;</button>
+
+        <section class="skins" aria-label="&#30382;&#32932;">
+          <div class="skins-title">
+            <h2>&#30382;&#32932;</h2>
+            <span id="skinHint">&#32463;&#20856;&#32511;</span>
+          </div>
+          <div class="skin-list" id="skinList"></div>
+        </section>
+
+        <section class="history" aria-label="&#26368;&#36817;&#25104;&#32489;">
+          <div class="history-title">
+            <h2>&#26368;&#36817;&#25104;&#32489;</h2>
+            <button id="clearHistoryButton" type="button">&#28165;&#31354;</button>
+          </div>
+          <ol id="historyList"></ol>
+        </section>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js");
+        });
+      }
+    </script>
+  </body>
+</html>

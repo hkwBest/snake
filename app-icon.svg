@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#172338"/>
+      <stop offset="52%" stop-color="#080b16"/>
+      <stop offset="100%" stop-color="#05070d"/>
+    </radialGradient>
+    <linearGradient id="snake" x1="110" y1="350" x2="390" y2="130">
+      <stop offset="0%" stop-color="#41e48d"/>
+      <stop offset="55%" stop-color="#37f8ff"/>
+      <stop offset="100%" stop-color="#ffd166"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <path d="M96 344c42 52 136 52 176 4 34-41-5-84 34-121 31-29 78-15 112 22" fill="none" stroke="#ff2bd6" stroke-width="18" stroke-linecap="round" opacity=".42"/>
+  <path d="M96 318c44 62 152 66 204 8 41-46-2-95 40-135 30-29 78-18 112 14" fill="none" stroke="url(#snake)" stroke-width="42" stroke-linecap="round" filter="url(#glow)"/>
+  <circle cx="421" cy="200" r="33" fill="#7cffb3" filter="url(#glow)"/>
+  <circle cx="431" cy="188" r="5" fill="#082016"/>
+  <circle cx="406" cy="198" r="5" fill="#082016"/>
+  <circle cx="128" cy="128" r="18" fill="#ff6a4a" filter="url(#glow)"/>
+  <path d="M84 78h344v356H84z" fill="none" stroke="#37f8ff" stroke-width="6" opacity=".28"/>
+  <path d="M116 78h-32v32M428 110V78h-32M84 402v32h32M396 434h32v-32" fill="none" stroke="#ffd166" stroke-width="10" stroke-linecap="round"/>
+</svg>
